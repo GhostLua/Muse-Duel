@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101016">
+<title>MUSE DUEL — Dama Online</title>
+<style>
+:root{color-scheme:dark;--bg:#101016;--panel:#191922;--panel2:#22222e;--line:#343442;--muted:#a5a5b5;--pink:#ff397c;--pink2:#b91e54;--cream:#f0dfc5;--dark:#39313b;--gold:#ffd36b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#302033 0%,#15131c 42%,var(--bg) 78%);color:#f5f3f7;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;border:0}button:disabled{opacity:.45;cursor:not-allowed}
+.wrap{width:min(100%,980px);margin:auto;padding:24px 16px 40px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}.brand{font-size:clamp(22px,5vw,30px);font-weight:900;letter-spacing:.08em}.brand span{color:var(--pink)}.tag{font-size:11px;color:var(--muted);letter-spacing:.16em;text-transform:uppercase}.status{border:1px solid var(--line);background:#191922;border-radius:999px;padding:8px 12px;color:var(--muted);font-size:12px}
+.panel{background:linear-gradient(145deg,rgba(35,34,46,.96),rgba(23,23,32,.96));border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 18px 55px #0004}
+h1,h2,p{margin-top:0}h1{font-size:clamp(26px,6vw,42px);line-height:1.05;margin-bottom:10px}h2{font-size:18px;margin-bottom:8px}.muted{color:var(--muted)}.small{font-size:12px;line-height:1.5}.home{max-width:560px;margin:7vh auto 0}.intro{text-align:center;margin-bottom:24px}.intro p{max-width:430px;margin:0 auto;color:var(--muted);line-height:1.55}.field{display:block;width:100%;background:#111119;border:1px solid var(--line);border-radius:12px;padding:13px 14px;color:white;outline:none}.field:focus{border-color:var(--pink)}label{display:block;font-size:12px;color:#c8c5d0;margin:0 0 7px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.btn{border-radius:12px;padding:13px 16px;font-weight:800;transition:.15s}.primary{background:var(--pink);color:#fff}.primary:hover{background:#ff5a91}.secondary{background:#2b2935;color:#f5f3f7;border:1px solid #454151}.secondary:hover{background:#373342}.join{display:flex;gap:8px;margin-top:10px}.join .field{min-width:0;text-transform:uppercase;letter-spacing:.12em}.join .btn{white-space:nowrap}.notice{margin-top:15px;padding:11px 13px;border-radius:11px;background:#111119;border:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.5}.notice.error{color:#ff9ab8;border-color:#74304a}.notice.good{color:#a8efc4;border-color:#2e6745}.hidden{display:none!important}
+.game{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:18px;align-items:start}.board-panel{padding:14px}.players{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:2px 2px 12px}.player{min-width:0;display:flex;align-items:center;gap:9px}.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:#33313e;border:1px solid #514c5b}.avatar.me{background:#512139;border-color:#a63a65}.pname{font-weight:750;font-size:13px;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.psub{font-size:10px;color:var(--muted);margin-top:2px}.turn{font-size:11px;color:var(--gold);text-align:center;margin-bottom:10px}
+.board{width:100%;max-width:620px;margin:auto;aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);border:5px solid #51404a;border-radius:7px;overflow:hidden;box-shadow:0 12px 35px #0007;touch-action:manipulation}.sq{position:relative;display:grid;place-items:center;padding:0;min-width:0;min-height:0}.light{background:#e8d7bc}.dark{background:#755b55}.sq.selected{outline:4px solid #ffdf6c;outline-offset:-4px;z-index:1}.sq.legal:after{content:"";width:24%;height:24%;border-radius:50%;background:#b9f2bd;box-shadow:0 0 0 3px #214a2b88;position:absolute}.piece{width:76%;height:76%;border-radius:50%;position:relative;z-index:2;display:grid;place-items:center;box-shadow:inset 0 3px 2px #fff5,inset 0 -5px 3px #0006,0 3px 4px #0008;border:3px solid #0004}.piece.white{background:linear-gradient(145deg,#fff0d9,#c9ad89);border-color:#8b7155}.piece.black{background:linear-gradient(145deg,#4b4655,#17151d);border-color:#09080d}.piece.king:after{content:"♛";font-size:clamp(13px,3.8vw,26px);color:var(--gold);text-shadow:0 1px 2px #000}.coord{position:absolute;font-size:8px;color:#ffffff70;left:3px;top:2px;pointer-events:none}
+.side{display:grid;gap:12px}.side .panel{padding:16px}.roomcode{font-size:22px;font-weight:900;letter-spacing:.15em;color:var(--gold)}.copyrow{display:flex;gap:7px;margin-top:10px}.copyrow button{padding:9px 12px}.info-line{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:7px 0;border-bottom:1px solid #ffffff0c}.info-line:last-child{border:0}.side-actions{display:grid;gap:8px}.side-actions .btn{padding:11px}.log{max-height:130px;overflow:auto;font-size:11px;color:var(--muted);line-height:1.6}.foot{text-align:center;color:#777485;font-size:11px;margin-top:18px}
+@media(max-width:760px){.wrap{padding:16px 10px 28px}.game{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.side .panel:first-child{grid-column:1/-1}.board-panel{padding:9px}.players{margin-bottom:9px}.home{margin-top:5vh}}
+@media(max-width:420px){.side{grid-template-columns:1fr}.side .panel:first-child{grid-column:auto}.actions{grid-template-columns:1fr}.join{flex-direction:column}.join .btn{width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div><div class="brand">MUSE <span>DUEL</span></div><div class="tag">Dama online · 1 contra 1</div></div>
+    <div class="status" id="connectionStatus">● Desconectado</div>
+  </header>
+
+  <main id="home" class="home panel">
+    <div class="intro"><div class="tag">Desafie o Muse</div><h1>Uma partida.<br><span style="color:var(--pink)">Dois jogadores.</span></h1><p>Crie uma sala e compartilhe o código. Seu adversário pode entrar de outro navegador, sem cadastro.</p></div>
+    <label for="playerName">Seu nome</label>
+    <input class="field" id="playerName" maxlength="18" autocomplete="nickname" placeholder="Digite seu nome" value="Jogador">
+    <div class="actions"><button class="btn primary" id="createBtn">Criar sala</button><button class="btn secondary" id="quickInfoBtn">Como funciona?</button></div>
+    <div style="height:18px"></div>
+    <label for="roomInput">Código da sala</label>
+    <div class="join"><input class="field" id="roomInput" maxlength="8" placeholder="EX: A7K9Q2" autocomplete="off"><button class="btn secondary" id="joinBtn">Entrar</button></div>
+    <div id="homeNotice" class="notice">O anfitrião cria a sala e envia o código ao segundo jogador.</div>
+    <p class="small muted" style="margin:15px 0 0">Não precisa instalar nada. Abra este mesmo site nos dois navegadores.</p>
+  </main>
+
+  <main id="game" class="game hidden">
+    <section class="panel board-panel">
+      <div class="players">
+        <div class="player"><div class="avatar me">V</div><div><div class="pname" id="myName">Você</div><div class="psub" id="myColor">Peças claras</div></div></div>
+        <div class="tag">VS</div>
+        <div class="player" style="justify-content:flex-end"><div style="text-align:right"><div class="pname" id="opName">Aguardando...</div><div class="psub" id="opColor">Peças escuras</div></div><div class="avatar">M</div></div>
+      </div>
+      <div class="turn" id="turnText">Aguardando adversário...</div>
+      <div id="board" class="board" aria-label="Tabuleiro de dama"></div>
+    </section>
+    <aside class="side">
+      <section class="panel">
+        <div class="tag">Sua sala</div><div class="roomcode" id="roomCode">------</div>
+        <div class="copyrow"><button class="btn secondary" id="copyBtn">Copiar código</button><button class="btn secondary" id="copyLinkBtn">Copiar convite</button></div>
+        <div class="notice" id="gameNotice">Envie o código para seu adversário entrar.</div>
+      </section>
+      <section class="panel">
+        <h2>Partida</h2>
+        <div class="info-line"><span>Estado</span><strong id="stateLabel">Na sala</strong></div>
+        <div class="info-line"><span>Suas peças</span><strong id="myCount">12</strong></div>
+        <div class="info-line"><span>Peças adversárias</span><strong id="opCount">12</strong></div>
+        <div class="info-line"><span>Regra</span><strong>Captura obrigatória</strong></div>
+      </section>
+      <section class="panel">
+        <div class="side-actions"><button class="btn secondary" id="newGameBtn">Nova partida</button><button class="btn secondary" id="leaveBtn">Sair da sala</button></div>
+        <div class="tag" style="margin:14px 0 6px">Eventos</div><div class="log" id="eventLog">Sala criada. Aguardando adversário.</div>
+      </section>
+    </aside>
+  </main>
+  <div class="foot">MUSE DUEL · Protótipo multiplayer experimental</div>
+</div>
+
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const home=$("home"), game=$("game"), statusEl=$("connectionStatus");
+let peer=null, conn=null, isHost=false, room="", myName="", opponentName="Adversário", mySide="w";
+let board=[], turn="w", selected=null, legalTargets=[], gameStarted=false, gameOver=false, roomReady=false, forcedPiece=null;
+let reconnecting=false;
+
+function status(s){statusEl.textContent="● "+s}
+function notice(msg,type=""){const el=$("homeNotice");el.className="notice "+type;el.textContent=msg}
+function gameNotice(msg,type=""){const el=$("gameNotice");el.className="notice "+type;el.textContent=msg}
+function log(msg){const el=$("eventLog");el.textContent=msg+"\n"+el.textContent}
+function showGame(){home.classList.add("hidden");game.classList.remove("hidden")}
+function showHome(){game.classList.add("hidden");home.classList.remove("hidden")}
+function cleanName(s){return (s||"Jogador").trim().slice(0,18)||"Jogador"}
+function makeRoom(){const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let s="";for(let i=0;i<6;i++)s+=chars[Math.floor(Math.random()*chars.length)];return s}
+function peerId(code){return "museduel-"+code.toLowerCase()}
+function send(data){if(conn&&conn.open)conn.send(data)}
+function setConnected(){status("Conectado");$("stateLabel").textContent="Conectado";gameNotice("Adversário conectado. A partida vai começar.","good")}
+function setupPeer(id){return new Promise((resolve,reject)=>{
+  if(!window.Peer){reject(new Error("A biblioteca PeerJS não carregou. Verifique sua conexão."));return}
+  const p=new Peer(id,{debug:1,config:{iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"stun:global.stun.twilio.com:3478"}]}});
+  peer=p;
+  p.on("open",()=>resolve(p));
+  p.on("error",e=>reject(e));
+  p.on("disconnected",()=>status("Reconectando..."));
+  p.on("close",()=>status("Desconectado"));
+})}
+function initBoard(){
+  board=Array.from({length:8},()=>Array(8).fill(null));
+  for(let r=0;r<3;r++)for(let c=0;c<8;c++)if((r+c)%2===1)board[r][c]={side:"b",king:false};
+  for(let r=5;r<8;r++)for(let c=0;c<8;c++)if((r+c)%2===1)board[r][c]={side:"w",king:false};
+  turn="w";selected=null;legalTargets=[];forcedPiece=null;gameOver=false;gameStarted=true;render();
+}
+function inside(r,c){return r>=0&&r<8&&c>=0&&c<8}
+const dirs=[[-1,-1],[-1,1],[1,-1],[1,1]];
+function capturesForPiece(b,r,c){
+  const p=b[r][c];if(!p)return [];
+  let out=[];
+  if(!p.king){
+    for(const [dr,dc] of dirs){let r1=r+dr,c1=c+dc,r2=r+2*dr,c2=c+2*dc;
+      if(inside(r2,c2)&&b[r1]?.[c1]&&b[r1][c1].side!==p.side&&!b[r2][c2])out.push({from:[r,c],to:[r2,c2],capture:[r1,c1]});
+    }
+  }else{
+    for(const [dr,dc] of dirs){let rr=r+dr,cc=c+dc,enemy=null;
+      while(inside(rr,cc)){
+        if(b[rr][cc]){if(b[rr][cc].side===p.side||enemy)break;enemy=[rr,cc];}
+        else if(enemy)out.push({from:[r,c],to:[rr,cc],capture:enemy});
+        rr+=dr;cc+=dc;
+      }
+    }
+  }
+  return out;
+}
+function movesForPiece(b,r,c,captureOnly=false){
+  const p=b[r][c];if(!p)return [];
+  const caps=capturesForPiece(b,r,c);if(caps.length||captureOnly)return caps;
+  let out=[];
+  if(!p.king){
+    const dr=p.side==="w"?-1:1;
+    for(const dc of [-1,1]){const rr=r+dr,cc=c+dc;if(inside(rr,cc)&&!b[rr][cc])out.push({from:[r,c],to:[rr,cc],capture:null});}
+  }else{
+    for(const [dr,dc] of dirs){let rr=r+dr,cc=c+dc;while(inside(rr,cc)&&!b[rr][cc]){out.push({from:[r,c],to:[rr,cc],capture:null});rr+=dr;cc+=dc;}}
+  }
+  return out;
+}
+function allMoves(side){
+  let caps=[],normal=[];
+  for(let r=0;r<8;r++)for(let c=0;c<8;c++)if(board[r][c]?.side===side){const m=movesForPiece(board,r,c);for(const x of m)(x.capture?caps:normal).push(x);}
+  return caps.length?caps:normal;
+}
+function applyMove(m,notify=true){
+  const [fr,fc]=m.from,[tr,tc]=m.to,p=board[fr][fc];if(!p)return;
+  board[fr][fc]=null;board[tr][tc]=p;
+  if(m.capture){board[m.capture[0]][m.capture[1]]=null;}
+  if((p.side==="w"&&tr===0)||(p.side==="b"&&tr===7))p.king=true;
+  selected=null;legalTargets=[];forcedPiece=null;
+  if(m.capture){
+    const more=capturesForPiece(board,tr,tc);
+    if(more.length){turn=p.side;selected=[tr,tc];forcedPiece=[tr,tc];legalTargets=more;render();if(notify)send({type:"state",board,turn,gameOver:false,continued:true,forced:forcedPiece});return;}
+  }
+  turn=p.side==="w"?"b":"w";
+  const moves=allMoves(turn),counts=countPieces();
+  if(counts[turn]===0||moves.length===0){gameOver=true;gameStarted=false;const winner=p.side;log((winner===mySide?"Você":"Adversário")+" venceu!");}
+  render();
+  if(notify)send({type:"state",board,turn,gameOver,continued:false});
+}
+function countPieces(){let x={w:0,b:0};for(const row of board)for(const p of row)if(p)x[p.side]++;return x}
+function render(){
+  const b=$("board");b.innerHTML="";
+  const globalMoves=allMoves(turn);
+  for(let r=0;r<8;r++)for(let c=0;c<8;c++){
+    const sq=document.createElement("button");sq.type="button";sq.className="sq "+((r+c)%2?"dark":"light");sq.setAttribute("aria-label",`Casa ${r+1}, ${c+1}`);
+    if(selected&&selected[0]===r&&selected[1]===c)sq.classList.add("selected");
+    const target=legalTargets.some(m=>m.to[0]===r&&m.to[1]===c);if(target)sq.classList.add("legal");
+    if((r===0||c===0)&&!board[r][c]){const co=document.createElement("span");co.className="coord";co.textContent=String.fromCharCode(65+c)+(8-r);sq.appendChild(co)}
+    const p=board[r][c];if(p){const el=document.createElement("div");el.className="piece "+(p.side==="w"?"white":"black")+(p.king?" king":"");sq.appendChild(el)}
+    sq.addEventListener("click",()=>onSquare(r,c));b.appendChild(sq);
+  }
+  const counts=countPieces();$("myCount").textContent=counts[mySide];$("opCount").textContent=counts[mySide==="w"?"b":"w"];
+  $("turnText").textContent=gameOver?(turn===mySide?"Fim de jogo":"Fim de jogo"):!roomReady?"Aguardando adversário...":turn===mySide?"Sua vez":"Vez do adversário";
+  $("stateLabel").textContent=gameOver?"Finalizada":roomReady?"Em andamento":"Aguardando";
+}
+function onSquare(r,c){
+  if(!roomReady||gameOver||turn!==mySide)return;
+  if(selected){
+    const move=legalTargets.find(m=>m.to[0]===r&&m.to[1]===c);
+    if(move){
+      if(isHost) applyMove(move,true);
+      else { send({type:"move",move:{from:move.from,to:move.to}}); selected=null;legalTargets=[];render();$("turnText").textContent="Enviando jogada..."; }
+      return;
+    }
+    if(forcedPiece)return;
+  }
+  const p=board[r][c];
+  if(p&&p.side===mySide){
+    if(selected&&selected[0]===r&&selected[1]===c){selected=null;legalTargets=[];render();return}
+    const moves=allMoves(mySide).filter(m=>m.from[0]===r&&m.from[1]===c);
+    if(moves.length){selected=[r,c];legalTargets=moves;render()}
+  }
+}
+function receive(data){
+  if(!data||typeof data!=="object")return;
+  if(data.type==="hello"&&isHost){
+    opponentName=cleanName(data.name);roomReady=true;mySide="w";$("opName").textContent=opponentName;$("myColor").textContent="Peças claras";$("opColor").textContent="Peças escuras";setConnected();initBoard();send({type:"start",name:myName,board,turn,side:"b"});log(opponentName+" entrou na sala.");return;
+  }
+  if(data.type==="start"&&!isHost){
+    opponentName=cleanName(data.name);mySide="b";roomReady=true;$("opName").textContent=opponentName;$("myName").textContent=myName;$("myColor").textContent="Peças escuras";$("opColor").textContent="Peças claras";board=data.board;turn=data.turn;gameOver=false;gameStarted=true;setConnected();render();log("Partida iniciada. Você joga com as peças escuras.");return;
+  }
+  if(data.type==="move"&&isHost&&roomReady){
+    if(turn!=="b"||gameOver)return;
+    const available=forcedPiece?capturesForPiece(board,forcedPiece[0],forcedPiece[1]):allMoves("b");
+    const legal=available.find(m=>m.from[0]===data.move.from[0]&&m.from[1]===data.move.from[1]&&m.to[0]===data.move.to[0]&&m.to[1]===data.move.to[1]);
+    if(legal){
+      applyMove(legal,true);
+      if(gameOver)send({type:"result",winner:"b"});
+    }
+    return;
+  }
+  if(data.type==="state"&&!isHost&&roomReady){
+    board=data.board;turn=data.turn;gameOver=!!data.gameOver;selected=null;legalTargets=[];forcedPiece=data.forced||null;
+    if(forcedPiece&&turn===mySide){selected=forcedPiece;legalTargets=capturesForPiece(board,selected[0],selected[1]);}
+    render();
+    if(gameOver){$("turnText").textContent=turn===mySide?"Você venceu!":"Você perdeu!";log(turn===mySide?"Você venceu!":"Você perdeu!")}
+    return;
+  }
+  if(data.type==="result"&&!isHost){gameOver=true;render();$("turnText").textContent=data.winner===mySide?"Você venceu!":"Você perdeu!";return}
+  if(data.type==="restart"&&roomReady){if(isHost){initBoard();send({type:"state",board,turn,gameOver:false});}else{log("O anfitrião reiniciou a partida.");}}
+  if(data.type==="bye"){gameNotice("O adversário saiu da sala.","error");roomReady=false;status("Adversário saiu");$("stateLabel").textContent="Aguardando";render()}
+}
+function attachConnection(c){
+  conn=c;c.on("open",()=>{status("Conectado");if(!isHost)c.send({type:"hello",name:myName});});
+  c.on("data",receive);
+  c.on("close",()=>{roomReady=false;status("Conexão encerrada");gameNotice("A conexão com o adversário foi encerrada.","error");log("Conexão encerrada.");render()});
+  c.on("error",e=>{gameNotice("Erro na conexão: "+e.message,"error")});
+}
+async function createRoom(){
+  myName=cleanName($("playerName").value);$("myName").textContent=myName;isHost=true;mySide="w";roomReady=false;
+  const btn=$("createBtn");btn.disabled=true;notice("Criando sala e conectando ao servidor PeerJS...");
+  try{
+    let success=false,lastErr=null;
+    for(let i=0;i<5&&!success;i++){room=makeRoom();try{await setupPeer(peerId(room));success=true}catch(e){lastErr=e;if(peer){peer.destroy();peer=null}}}
+    if(!success)throw lastErr||new Error("Não foi possível criar a sala.");
+    peer.on("connection",c=>{if(conn&&conn.open){c.close();return}attachConnection(c)});
+    $("roomCode").textContent=room;$("myName").textContent=myName;$("opName").textContent="Aguardando...";$("myColor").textContent="Peças claras";$("opColor").textContent="Peças escuras";
+    showGame();status("Sala criada");gameNotice("Envie o código "+room+" ao Muse. Aguardando entrada...");$("turnText").textContent="Aguardando adversário...";$("board").innerHTML="";log("Sala "+room+" criada. Aguardando adversário.");
+  }catch(e){notice("Não foi possível criar a sala. "+(e.message||"Tente novamente."),"error");status("Erro")}
+  finally{btn.disabled=false}
+}
+async function joinRoom(){
+  myName=cleanName($("playerName").value);room=$("roomInput").value.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6);
+  if(room.length!==6){notice("Digite um código de sala com 6 caracteres.","error");return}
+  isHost=false;mySide="b";$("joinBtn").disabled=true;notice("Conectando à sala "+room+"...");
+  try{
+    await setupPeer();
+    const c=peer.connect(peerId(room),{reliable:true,serialization:"json"});
+    attachConnection(c);
+    let opened=false;
+    c.on("open",()=>{opened=true;$("roomCode").textContent=room;$("myName").textContent=myName;$("opName").textContent="Anfitrião";showGame();status("Conectado");gameNotice("Entrou na sala. Aguardando início da partida.");$("turnText").textContent="Preparando partida...";log("Você entrou na sala "+room+".")});
+    setTimeout(()=>{if(!opened){notice("Não foi possível encontrar essa sala. Confira o código e tente novamente.","error");if(peer){peer.destroy();peer=null}status("Desconectado")}},12000);
+  }catch(e){notice("Falha ao entrar: "+(e.message||"erro de conexão"),"error");status("Erro")}
+  finally{$("joinBtn").disabled=false}
+}
+$("createBtn").addEventListener("click",createRoom);$("joinBtn").addEventListener("click",joinRoom);
+$("quickInfoBtn").addEventListener("click",()=>notice("Crie uma sala, copie o código e envie ao Muse. Ele abre o mesmo site, informa o código e entra na partida."));
+$("copyBtn").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(room);gameNotice("Código copiado!","good")}catch(e){gameNotice("Código: "+room)}});
+$("copyLinkBtn").addEventListener("click",async()=>{const url=location.href.split("?")[0]+"?room="+room;try{await navigator.clipboard.writeText(url);gameNotice("Link do convite copiado! Envie também o código "+room,"good")}catch(e){gameNotice(url)}});
+$("newGameBtn").addEventListener("click",()=>{if(!roomReady){gameNotice("Aguarde o adversário conectar.");return}if(isHost){initBoard();send({type:"state",board,turn,gameOver:false});log("Nova partida iniciada.")}else{send({type:"restart"});gameNotice("Pedido enviado ao anfitrião.")}});
+$("leaveBtn").addEventListener("click",()=>{send({type:"bye"});if(peer)peer.destroy();peer=null;conn=null;roomReady=false;showHome();status("Desconectado");notice("Você saiu da sala.")});
+const params=new URLSearchParams(location.search);if(params.has("room"))$("roomInput").value=params.get("room").toUpperCase().slice(0,6);
+})();
+</script>
+</body>
+</html>
